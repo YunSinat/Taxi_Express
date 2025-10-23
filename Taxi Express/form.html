@@ -233,7 +233,7 @@
                             <label class="form-label text-light">Pick-up Location</label>
                             <div class="icon-input">
                                 <i class="fas fa-map-marker-alt"></i>
-                                <select class="form-select" required>
+                                <select class="form-select text-dark" required>
                                     <option value="">Select location</option>
                                      <option>Phnom Penh</option>
                                     <option>Siem Reap</option>
@@ -255,7 +255,7 @@
                             <label class="form-label text-light">Drop-off Location</label>
                             <div class="icon-input">
                                 <i class="fas fa-map-marker-alt"></i>
-                                <select class="form-select" required>
+                                <select class="form-select text-dark" required>
                                     <option value="">Select location</option>
                                         <option>Phnom Penh</option>
                                     <option>Siem Reap</option>
@@ -285,7 +285,7 @@
                             <label class="form-label text-light ">Car Type</label>
                             <div class="icon-input">
                                 <i class="fas fa-car"></i>
-                                <select class="form-select" required>
+                                <select class="form-select text-dark" required>
                                     <option value="">Choose car type</option>
                                     <option>Economy</option>
                                     <option>Compact</option>
@@ -301,7 +301,7 @@
                             <label class="form-label text-light">Number of Passengers</label>
                             <div class="icon-input">
                                 <i class="fas fa-users"></i>
-                                <select class="form-select" required>
+                                <select class="form-select text-dark" required>
                                     <option value="">Select passengers</option>
                                     <option>1-2 Passengers</option>
                                     <option>3-4 Passengers</option>
@@ -311,47 +311,12 @@
                             </div>
                         </div>
                     </div>
-
-                    <!-- Additional Options -->
-                    <div class="section-title text-light">
-                        <i class="fas fa-plus-circle"></i>
-                        <span>Additional Options</span>
-                    </div>
-                    <div class="mb-3">
-                        <div class="form-check mb-2">
-                            <input class="form-check-input" type="checkbox" id="gps">
-                            <label class="form-check-label text-light" for="gps">
-                                GPS Navigation System (+$10/day)
-                            </label>
-                        </div>
-                        <div class="form-check mb-2">
-                            <input class="form-check-input" type="checkbox" id="insurance">
-                            <label class="form-check-label text-light" for="insurance">
-                                Additional Insurance (+$15/day)
-                            </label>
-                        </div>
-                        <div class="form-check mb-2">
-                            <input class="form-check-input" type="checkbox" id="childSeat">
-                            <label class="form-check-label text-light" for="childSeat">
-                                Child Safety Seat (+$8/day)
-                            </label>
-                        </div>
-                        <div class="form-check mb-3">
-                            <input class="form-check-input" type="checkbox" id="driver">
-                            <label class="form-check-label text-light" for="driver">
-                                Additional Driver (+$12/day)
-                            </label>
-                        </div>
-                    </div>
+                    
 
                     <!-- Special Requests -->
-                    <div class="mb-4">
-                        <label class="form-label text-light">Special Requests (Optional)</label>
-                        <textarea class="form-control" rows="3" placeholder="Any special requirements or notes..."></textarea>
-                    </div>
 
                     <!-- Submit Button -->
-                    <button type="submit" class="btn btn-book">
+                    <button type="submit" id="booking" class="btn btn-book">
                         <i class="fas fa-check-circle"></i> Complete Booking
                     </button>
                 </form>
@@ -365,6 +330,31 @@
             e.preventDefault();
             alert('Booking submitted successfully! We will send you a confirmation email shortly.');
         });
+    </script>
+    <script>
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Booking submitted successfully! We will send you a confirmation email shortly.');
+        });
+        $ajax({
+            url:'http://127.0.0.1:8000/booking/getBookingDashbord',
+            type:'GET',
+            data:{
+                name:'name',
+                email:'email',
+                phonenumber:'phonenumber',
+                pichup_date:'pichup_date',
+                pichup_time:'pichup_time',
+                return_date:'return_date',
+                return_time:'return_time',
+                pichup_location:'pich_up_location',
+                dropoff_location:'drop_off_location',
+                car_type:'car_type',
+                numberof_passengers:'number_of_passengers',
+                special_requests:'special_requests',
+            }
+
+        })
     </script>
 </body>
 </html>
